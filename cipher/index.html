@@ -98,7 +98,7 @@
        lines   - cryptic preamble, one string per line
        cipher  - the ciphertext block, shown in a monospace panel
        hint    - revealed after 3 wrong attempts (set to "" for no hint)
-       answer  - THE ANSWER, stored as a SHA-256 hash, not plain text,
+       answer  - THE ANSWER as a SHA-256 hash (or a list of hashes to accept several),
                  so nobody can just read it in "view source"
 
      To generate a hash for a new answer, open the browser console on
@@ -123,8 +123,17 @@
       ],
       cipher: "ORRN XS",   // Caesar +3 of "LOOK UP"
       hint: "Stand between the town hall and the tree. Look up. Then keep looking up.",
-      // PLACEHOLDER answer = "begin the hunt"
-      answer: "ee0ee4223028990afc3916b1f09bc162cbe548c74f5bb1cebcd32139ed3ce4fd",
+      // any one of the 8 accepted codes (8112000 … 8182000)
+      answer: [
+        "135f7aa32b2c9d41e574863b4e32df606f8e5280ede025563d289e1f6867794b",
+        "ce7ac77a9f3b1a9077a9f8104b1d3f60302ef809ffd8a93b6dde6f68a5b64c9b",
+        "988776e4c310a833f86a144484677c342b2f7b212cc522638c851f7f2fdda663",
+        "b8943fe8a8bff84de7831fe25784b916e584e651e691bbd16d7cc382f91e352d",
+        "07fdadca054481f03bdc05df902fd33322ae6b644cbb36d62110989b12f76341",
+        "05aa81e7fd3b78bc0a677a05d8a27e43cf24b8c0c9fb45daefccc9ecbd692582",
+        "5f86466614f52881d671f7c4691402c774d2066b7375add79286aaaf6a37784c",
+        "8d72df0b2d64726fbd068b49e76d3fc69f03190f38d61a09822df8d74fa1c77b",
+      ],
     },
     {
       title: "II",
@@ -248,7 +257,7 @@
         e.preventDefault();
         const guess = input.value.trim();
         if (!guess) return;
-        const ok = (await window.hashAnswer(guess)) === s.answer;
+        const ok = [].concat(s.answer).includes(await window.hashAnswer(guess));   // answer may be one hash or a list
         if (ok) {
           msg.className = "cipher-msg is-good";
           msg.textContent = "correct.";
