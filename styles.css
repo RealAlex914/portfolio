@@ -1021,6 +1021,9 @@ a, button, .pill, .open-btn, .enter-btn, .theme-btn, .w-hint,
 .cipher-msg.is-good { color: #2bd67b; }
 
 .cipher-final .cipher-line { font-size: 18px; }
+/* diary-style stage: left-aligned paragraphs with breathing room */
+.cipher-stage.is-prose .cipher-line { text-align: left; margin-bottom: 16px; line-height: 1.75; }
+.cipher-stage.is-prose .cipher-text { text-align: center; }
 .cipher-reset { margin-top: 70px; text-align: center; }
 .cipher-reset button {
   background: none;

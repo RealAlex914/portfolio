@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>? · alex</title>
-  <link rel="stylesheet" href="../styles.css?v=20261125d" />
+  <link rel="stylesheet" href="../styles.css?v=20261211a" />
   <script>
     /* Decide BEFORE first paint whether the splash runs, so moving between pages
        never flashes it. Inline and in <head> on purpose — an external file would
@@ -84,7 +84,7 @@
     </div>
   </main>
 
-  <script src="../script.js?v=20261125d"></script>
+  <script src="../script.js?v=20261211a"></script>
 
   <script>
   /* ===================================================================
@@ -145,12 +145,15 @@
     },
     {
       title: "III",
+      prose: true,   // render lines as diary paragraphs
       lines: [
-        "The last door has no lock.",
-        "It only asks who you are.",
+        "Dear Diary,",
+        "Bananas is gone. I cryed. Is he in Paris or Tokyo or my climbing bag with my smelly shoes? Bananas is my monkey that Mia crocheted. Sniff. I went rock climbing today. I fell off the purple route twice.",
+        "Ouch. Anyways. I think Bananas is jealous and left. Is he mad the girl from out west smiled at me at work? Hehe. Her smile is brighter than chalk. Swoon. Sigh.",
+        "Love, Alex",
       ],
-      cipher: ".-- .... --- / .- .-. . / -.-- --- ..-",
-      hint: "Dots and dashes. The oldest alphabet on a wire.",
+      cipher: "where is bananas?",
+      hint: "",
       // PLACEHOLDER answer = "who are you"
       answer: "8d60ef6493681058f91527d87216100570b87e1593a1e55fcb5de5bdc0cd620b",
     },
@@ -216,6 +219,7 @@
       const s = STAGES[solved];
       attempts = 0;
       stageEl.hidden = false;
+      stageEl.classList.toggle("is-prose", !!s.prose);
       finalEl.hidden = true;
       progEl.textContent = `stage ${solved + 1} of ${STAGES.length}`;
 
